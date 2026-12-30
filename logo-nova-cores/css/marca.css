@@ -34,12 +34,6 @@ footer .brand {
   gap: 10px;
 }
 
-/* Segmentos: cartões brancos no lugar dos coloridos */
-.cards .card {
-  --c: white;
-  color: #151516;
-}
-
 @media (max-width: 1050px) {
   .brand {
     font-size: 24px;

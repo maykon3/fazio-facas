@@ -1,0 +1,82 @@
+/* ===== Segmentos: nome por cima da foto (usado em logo-nova e logo-nova-cores) ===== */
+#segmentos .cards {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 32px;
+}
+
+#segmentos .card {
+  position: relative;
+  border: none;
+  border-radius: 16px;
+  background: none;
+  color: white;
+}
+
+#segmentos .card img {
+  aspect-ratio: 4 / 5;
+  transition: transform 0.3s;
+}
+
+#segmentos .card:hover img {
+  transform: scale(1.03);
+}
+
+/* Sombra que garante a leitura do texto sobre qualquer foto */
+#segmentos .card:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, #000000e6, #000000a6 32%, #0000 72%);
+}
+
+#segmentos .legenda {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  padding: 20px;
+}
+
+#segmentos .legenda b {
+  display: block;
+  padding: 0;
+  font-size: 21px;
+  letter-spacing: -0.02em;
+}
+
+#segmentos .legenda b:after {
+  content: none;
+}
+
+#segmentos .legenda span {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #e6e6e8;
+}
+
+@media (max-width: 1050px) {
+  #segmentos .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+  #segmentos .card img {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 600px) {
+  #segmentos .cards {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  #segmentos .card img {
+    aspect-ratio: 3 / 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #segmentos .card img {
+    transition: none;
+  }
+}

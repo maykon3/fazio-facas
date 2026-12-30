@@ -13,6 +13,7 @@
   <meta property="og:description" content="Facas para embalagens, cartonagem, adesivos e formatos especiais. Peça seu orçamento." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -10 262 271'%3E%3Cpath fill='%23122647' d='M0 62L42 21H84L99 0H186L201 21L222 34V69L201 82H126V118H164L180 129V147L164 157H126V209L84 251H42L0 209Z'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="../css/segmentos.css" />
   <link rel="stylesheet" href="../css/galeria.css" />
 </head>
 
@@ -202,7 +203,7 @@
   <script>
     // ===== DADOS DA EMPRESA: preencha aqui. O que ficar vazio não aparece no site. =====
     const EMPRESA = {
-      whatsapp: "", // só números, com 55 e DDD. Ex.: 5511999999999
+      whatsapp: "5511900000000", // NÚMERO FICTÍCIO: trocar pelo real antes de divulgar. Só números, com 55 e DDD
       telefone: "", // Ex.: (11) 3333-3333
       email: "",
       endereco: "", // rua, número, cidade/UF
@@ -259,10 +260,11 @@
       }, '<textarea readonly aria-label="Mensagem"></textarea>');
       $("#preview textarea").value = msg;
     }
-    // Cada segmento: nome, descrição e fotos [arquivo, texto alternativo]. A primeira foto é a capa do card.
+    // Cada segmento: nome, frase do card, descrição e fotos [arquivo, texto alternativo]. A primeira foto é a capa do card.
     const models = [
       [
         "Embalagens",
+        "Caixas com abas, visores e divisórias.",
         "Caixas com abas de fechamento. Envie as dimensões internas e a gramatura do papel.",
         [
           ["embalagem-visor", "Caixa branca com visor e divisórias internas para copos"],
@@ -271,6 +273,7 @@
       ],
       [
         "Cartonagem",
+        "Caixas rígidas com base, tampa e berço.",
         "Base e tampa para caixas rígidas. Informe a espessura do papelão e as medidas finais.",
         [
           ["cartonagem-gillette-aberta", "Caixa rígida Gillette aberta, com berço para os produtos"],
@@ -279,6 +282,7 @@
       ],
       [
         "Formatos especiais",
+        "Tags, etiquetas e peças promocionais.",
         "Contornos personalizados para tags e peças promocionais. Envie o desenho com a posição dos furos.",
         [
           ["formatos-especiais-laminas", "Lâminas em formato de estrela, balão, flor e etiqueta"],
@@ -287,15 +291,16 @@
       ],
       [
         "Sob medida",
+        "Encaixes, recortes e dobras específicos.",
         "Projetos com encaixes, recortes e dobras específicos. Descreva como a peça será montada.",
         [["sob-medida-facas-os", "Duas facas sob medida com caixas planificadas, na oficina"]],
       ],
     ];
     const photo = ([file, alt]) => '<img src="../img/' + file + '.jpg" alt="' + alt + '" loading="lazy" />';
-    models.forEach(([name, desc, photos]) => {
+    models.forEach(([name, resumo, desc, photos]) => {
       let b = document.createElement("button");
       b.className = "card";
-      b.innerHTML = photo(photos[0]) + "<b>" + name + "</b>";
+      b.innerHTML = photo(photos[0]) + '<div class="legenda"><b>' + name + "</b><span>" + resumo + "</span></div>";
       b.onclick = () => {
         show(
           name,
