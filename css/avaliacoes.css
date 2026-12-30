@@ -1,0 +1,168 @@
+/* ===== Avaliações do Google (usado em logo-nova e logo-nova-cores) =====
+   --escuro só existe na versão escura; na clara os cards ficam brancos */
+.avaliacoes {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 24px;
+  align-items: start;
+  margin-top: 32px;
+}
+
+.avaliacoes.sem-nota {
+  grid-template-columns: 1fr;
+}
+
+.aviso {
+  display: inline-block;
+  margin: 0;
+  padding: 8px 14px;
+  border: 1px dashed currentColor;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.resumo,
+.depoimento {
+  margin: 0;
+  padding: 26px;
+  border: 1px solid var(--l);
+  border-radius: 14px;
+  background: var(--escuro, white);
+}
+
+.g {
+  width: 20px;
+  height: 20px;
+  display: block;
+  flex: none;
+}
+
+.origem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.nota {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 14px 0 8px;
+}
+
+.nota strong {
+  font-size: 58px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.resumo p {
+  margin-bottom: 20px;
+  font-size: 15px;
+}
+
+.resumo .btn {
+  min-height: 46px;
+  padding: 0 18px;
+  font-size: 14px;
+}
+
+.estrelas {
+  display: inline-block;
+  font: 17px/1 Arial, sans-serif;
+  letter-spacing: 2px;
+  white-space: nowrap;
+  color: transparent;
+  background: linear-gradient(90deg, #fbbc04 var(--cheias), #9a9aa066 var(--cheias));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.estrelas:before {
+  content: "★★★★★";
+}
+
+.nota .estrelas {
+  font-size: 23px;
+}
+
+.depoimentos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.depoimento:only-of-type {
+  grid-column: 1 / -1;
+}
+
+.depoimento figcaption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.depoimento figcaption div {
+  flex: 1;
+  min-width: 0;
+}
+
+.depoimento figcaption b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 15px;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--azul, var(--n));
+  color: var(--escuro, white);
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.depoimento blockquote {
+  margin: 18px 0 0;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.frases {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.frases q {
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: var(--escuro, #e8ebeb);
+  font-size: 15px;
+  font-weight: bold;
+  line-height: 1.4;
+  quotes: "“" "”";
+}
+
+@media (max-width: 1050px) {
+  .avaliacoes {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .depoimentos {
+    grid-template-columns: 1fr;
+  }
+  .resumo,
+  .depoimento {
+    padding: 20px;
+  }
+}
