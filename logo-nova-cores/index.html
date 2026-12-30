@@ -14,6 +14,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -10 262 271'%3E%3Cpath fill='%2308a6f0' d='M0 62L42 21H84L99 0H186L201 21L222 34V69L201 82H126V118H164L180 129V147L164 157H126V209L84 251H42L0 209Z'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="css/marca.css" />
+  <link rel="stylesheet" href="../css/galeria.css" />
 </head>
 
 <body>
@@ -83,6 +84,16 @@
         <a class="btn light" href="#contato">Pedir orçamento</a>
       </div>
       <img src="../img/sob-medida-facas-os.jpg" width="1179" height="1034" loading="lazy" alt="Bases de facas com caixas planificadas, na oficina" />
+    </section>
+    <section id="galeria" class="galeria">
+      <small>Fábrica em imagens</small>
+      <h2>Por dentro da Fazio Facas</h2>
+      <p>Facas, lâminas e embalagens prontas. Um panorama do que produzimos, da base de madeira à peça montada.</p>
+      <div class="carrossel">
+        <button class="seta anterior" aria-label="Fotos anteriores"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></button>
+        <div class="trilho" role="group" aria-label="Fotos da Fazio Facas"></div>
+        <button class="seta proxima" aria-label="Próximas fotos"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg></button>
+      </div>
     </section>
     <section id="processo">
       <small>Processo</small>
@@ -386,6 +397,7 @@
       );
     };
   </script>
+  <script src="../js/galeria.js"></script>
 </body>
 
 </html>
